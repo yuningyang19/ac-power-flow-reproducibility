@@ -75,8 +75,10 @@ def freeze(args):
         name = Path(source).name
         path = args.inputs / f'{name}.mat'
         if not path.exists():
-            rows.append(dict(case=name, status='excluded', reason='no interior export'))
-            print(name, 'no interior export', flush=True)
+            marker = path.with_suffix('.excluded')
+            reason = marker.read_text().strip() if marker.exists() else 'no interior export'
+            rows.append(dict(case=name, status='excluded', reason=reason))
+            print(name, reason, flush=True)
             continue
         data = loadmat(path)
         grid = Grid(data)

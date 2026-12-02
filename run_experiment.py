@@ -80,7 +80,16 @@ class Run:
         values = ",".join(str(value) if isinstance(value, int) else
                           value if isinstance(value, str) and value.startswith("{") else
                           quoted(value) for value in args)
-        self.command(self.matlab, "-nojvm", "-batch", f"addpath({quoted(MATLAB_CODE)}); {name}({values})")
+        expression = f"addpath({quoted(MATLAB_CODE)}); {name}({values}); disp('PF_MATLAB_COMPLETE');"
+        command = [self.matlab, "-nojvm", "-batch", expression]
+        print("+", " ".join(command), flush=True)
+        completed = subprocess.run(command, cwd=ROOT, env=self.env, text=True,
+                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        print(completed.stdout, end="", flush=True)
+        if completed.returncode and "PF_MATLAB_COMPLETE" not in completed.stdout.splitlines():
+            completed.check_returncode()
+        if completed.returncode:
+            print("MATLAB reported a process error after completing the batch command.", flush=True)
 
     def nominal(self, case):
         source = self.inputs / f"{case}_dir0.mat"
@@ -178,7 +187,9 @@ class Run:
         folder.mkdir(exist_ok=True)
         sources = [next((name for name in TARGET_PLAN["pglib_sources"] if Path(name).name == case), case)
                    for case in cases]
-        missing = [name for name in sources if not (folder / (Path(name).name + ".mat")).is_file()]
+        missing = [name for name in sources if not any(
+            (folder / (Path(name).name + suffix)).is_file() for suffix in (".mat", ".excluded")
+        )]
         if missing:
             cells = "{" + ",".join(quoted(name) for name in missing) + "}"
             self.matlab_call("export_operating_limits", self.matpower, DATA, folder, cells)

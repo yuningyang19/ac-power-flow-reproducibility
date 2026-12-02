@@ -8,6 +8,7 @@ opts = mpoption('verbose',0,'out.all',0,'pf.tol',1e-10, ...
     'pf.enforce_q_lims',0,'opf.violation',1e-8,'exp.use_legacy_core',1);
 for k = 1:numel(names)
     name = names{k};
+    [~,stem] = fileparts(name);
     source = loadcase(fullfile(pglib,[name '.m']));
     [point,ok] = runpf(source,opts);
     seed = 'PF';
@@ -24,7 +25,7 @@ for k = 1:numel(names)
         catch err
             % A reserve can invalidate the zero reactive bound of a dispatchable load.
             if contains(err.message,'makeAvl:')
-                fprintf('%s skipped: invalid reactive bounds for a dispatchable load\n',name);
+                mark_excluded(output,stem,'invalid reactive bounds for a dispatchable load');
                 continue;
             end
             rethrow(err);
@@ -40,7 +41,7 @@ for k = 1:numel(names)
         end
     end
     if ~ok || ~interior(point,source)
-        fprintf('%s skipped: no interior baseline using %s\n',name,seed);
+        mark_excluded(output,stem,['no interior baseline using ' seed]);
         continue;
     end
     point.bus(:,12:13) = source.bus(:,12:13);
@@ -69,7 +70,6 @@ for k = 1:numel(names)
     scale = sum(load(:,1))./sum(dp,1);
     dp = dp.*scale;
     dq = dq.*scale;
-    [~,stem] = fileparts(name);
     save(fullfile(output,[stem '.mat']),'bus','branch','gen','baseMVA','dp','dq','seed','-v7');
     fprintf('%s exported using %s\n',name,seed);
 end
@@ -90,4 +90,13 @@ flows = max(hypot(point.branch(branch,14),point.branch(branch,15)), ...
 good = all(v>source.bus(bus,13)+1e-5 & v<source.bus(bus,12)-1e-5) ...
     && all(q>=qmin+qmargin-1e-7 & q<=qmax-qmargin+1e-7) ...
     && all(flows<source.branch(branch,6)-1e-4);
+end
+
+function mark_excluded(folder,stem,reason)
+path = fullfile(folder,[stem '.excluded']);
+fid = fopen(path,'w');
+assert(fid>=0);
+fprintf(fid,'%s\n',reason);
+fclose(fid);
+fprintf('%s skipped: %s\n',stem,reason);
 end

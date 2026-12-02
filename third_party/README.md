@@ -29,3 +29,21 @@ done
 ```
 
 Directions 0, 1, and 2 are proportional, local, and seeded random. The launcher writes each native input and log to the output directory. For Duff–Lee, the last `PF_ACCEPT` gives the fraction of the target whose segment the interval routine verified. It can report a prefix at the process deadline. For algpath, inspect `failures` in the final statistics. The Julia interfaces report `PF_KL_SUCCESS` and `PF_LEE` respectively. The latter includes the solver status and a primal feasibility check. The adapter process budgets include program startup and source formulation. The benchmark’s online budgets are measured after its separate setup phase.
+
+## Recreate the paired checks
+
+Use the nominal proportional direction on cases 9, 57, and 118. The tracking adapters have a 120 s process budget. For the fixed-target comparisons, use 99% of the numerical CPF increment for Kisun Lee, and extend Duff–Lee's requested path to 99.95% of the CPF increment so the accepted prefixes can be compared against the common 99% target. For GL, check 99% and use the additional targets of 99.9% and 99.99% when probing near the fold (90%, 99%, and 99.9% on case 118). For Dongchan Lee, obtain the local global-envelope margin and test 50%, 95%, and 105% of that margin using the upstream adapter with the same model and base point.
+
+For example, the following commands generate local comparison rows for case 9. For the other two cases change the file names and run the same commands.
+
+```sh
+point=results/smoke/inputs/case9_dir0.mat
+reference=results/smoke/inputs/case9.csv
+mkdir -p results/author-checks/local
+for method in duff_lee_tilted2024 guillemot_lairez2024 kisun2025 lee; do
+  python algorithms/certificate_benchmark/large_tracking_panel.py \
+    "$point" "$reference" "results/author-checks/local/case9-${method}.csv" "$method" --seconds 120
+done
+```
+
+Use direction 0 from these CSVs. Tracker margins are the largest accepted prefixes within their online budget. The largest observed margin for a fixed-target adapter is the highest accepted target or tracked prefix. Process-time budgets and online budgets describe different timing scopes.
