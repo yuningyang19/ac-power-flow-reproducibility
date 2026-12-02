@@ -1,6 +1,6 @@
 # AC Power Flow Reproducibility
 
-Numerical experiments for *An Endpoint Test for AC Power Flow Solvability Along a Loading Direction*, by Yuning Yang. The Python implementation includes the moving and scaled polytope test, its fixed-region ablation, the comparison methods, and interfaces to four authors' implementations. MATLAB prepares the operating points and continuation power flow (CPF) references.
+Numerical experiments for *Certifying AC Power Flow Solvability over a Loading Interval with a Single Containment Check*, by Yuning Yang. The Python implementation includes the moving and scaled polytope test, its fixed-region ablation, the comparison methods, and interfaces to four authors' implementations. MATLAB prepares the operating points and continuation power flow (CPF) references.
 
 ## Quick start
 
