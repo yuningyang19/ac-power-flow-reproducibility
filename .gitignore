@@ -1,0 +1,9 @@
+/.venv/
+/data/upstream/
+/third_party/upstream/
+/results/
+/build/
+__pycache__/
+*.py[cod]
+.DS_Store
+/third_party/Manifest.toml

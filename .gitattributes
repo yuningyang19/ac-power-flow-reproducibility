@@ -1,0 +1,3 @@
+# Preserve byte-identical upstream datasets and legal notices.
+data/pglib-opf/** -text -whitespace
+third_party/*-LICENSE.txt -text -whitespace

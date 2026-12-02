@@ -1,0 +1,48 @@
+{
+  "question": "At which operating limits does the 179-bus gain in certified MW recur at targets chosen independently of the certificates?",
+  "matpower_revision": "1a828c7",
+  "pglib_revision": "dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3",
+  "pglib_sources": [
+    "pglib_opf_case73_ieee_rts",
+    "pglib_opf_case118_ieee",
+    "pglib_opf_case162_ieee_dtc",
+    "pglib_opf_case200_activ",
+    "pglib_opf_case240_pserc",
+    "pglib_opf_case300_ieee",
+    "pglib_opf_case793_goc",
+    "api/pglib_opf_case118_ieee__api",
+    "api/pglib_opf_case200_activ__api",
+    "api/pglib_opf_case300_ieee__api",
+    "pglib_opf_case24_ieee_rts",
+    "pglib_opf_case39_epri",
+    "pglib_opf_case57_ieee",
+    "pglib_opf_case60_c",
+    "pglib_opf_case89_pegase",
+    "pglib_opf_case197_snem",
+    "pglib_opf_case588_sdet",
+    "pglib_opf_case179_goc"
+  ],
+  "screen_extension": "The ten initial candidates yielded no voltage-first path. Before running any certificate, add the seven other nominal grids listed above through 588 buses, apart from the already studied 500-bus grid. Include the previously studied 179-bus grid as a separate positive-control row.",
+  "anchor": "pglib_opf_case179_goc",
+  "directions": [
+    "proportional",
+    "local at the largest PQ demand",
+    "fixed-seed random"
+  ],
+  "continuation_steps": [
+    0.04,
+    0.02
+  ],
+  "target_fractions": [
+    0.25,
+    0.5,
+    0.75,
+    0.9
+  ],
+  "primary_target_fraction": 0.75,
+  "seconds_per_case_and_method": 360,
+  "max_width_iterations": 150,
+  "admission": "Include each path with a strictly interior fixed-type base solution and matching steps for a positive voltage, generator reactive power, or branch MVA event. Independently replay the first-limit bracket with MATPOWER before running any certificate. Log every excluded case or path.",
+  "primary_comparison": "Moving log-voltage against moving exact polar at each fixed target, grouped by numeric first limit. Compare the highest verified preset target in MW, using zero when none of the presets passes.",
+  "secondary_comparison": "Use the original admittance box, fixed exact polar, and fixed full Jacobian to distinguish the effect of moving the region from the comparison between the two moving certificates."
+}

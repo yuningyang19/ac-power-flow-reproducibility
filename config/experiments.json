@@ -1,0 +1,224 @@
+{
+  "large": [
+    {
+      "case": "case1197",
+      "reference": "matpower_two_steps",
+      "legacy_seconds": 20
+    },
+    {
+      "case": "case1354pegase",
+      "reference": "archived_cpf",
+      "legacy_seconds": 20
+    },
+    {
+      "case": "case1888rte",
+      "reference": "polar_two_steps",
+      "legacy_seconds": 20,
+      "arc_steps": [
+        0.09,
+        0.07
+      ]
+    },
+    {
+      "case": "case1951rte",
+      "reference": "matpower_two_steps",
+      "legacy_seconds": 20
+    },
+    {
+      "case": "case_ACTIVSg2000",
+      "reference": "matpower_two_steps",
+      "legacy_seconds": 20
+    },
+    {
+      "case": "pglib_opf_case2000_goc",
+      "reference": "polar_two_steps",
+      "legacy_seconds": 20
+    },
+    {
+      "case": "case2383wp",
+      "reference": "polar_two_steps",
+      "legacy_seconds": 20,
+      "arc_steps": [
+        0.09,
+        0.07
+      ]
+    },
+    {
+      "case": "case2736sp",
+      "reference": "matpower_two_steps",
+      "legacy_seconds": 20
+    },
+    {
+      "case": "case2737sop",
+      "reference": "matpower_two_steps",
+      "legacy_seconds": 20
+    },
+    {
+      "case": "case2746wop",
+      "reference": "matpower_two_steps",
+      "legacy_seconds": 20,
+      "arc_steps": [
+        0.09,
+        0.07
+      ]
+    },
+    {
+      "case": "case2746wp",
+      "reference": "polar_two_steps",
+      "legacy_seconds": 20,
+      "arc_steps": [
+        0.09,
+        0.07
+      ]
+    },
+    {
+      "case": "case2848rte",
+      "reference": "polar_two_steps",
+      "legacy_seconds": 20,
+      "arc_steps": [
+        0.09,
+        0.07
+      ]
+    },
+    {
+      "case": "case2868rte",
+      "reference": "polar_two_steps",
+      "legacy_seconds": 20,
+      "arc_steps": [
+        0.09,
+        0.07
+      ]
+    },
+    {
+      "case": "case2869pegase",
+      "reference": "archived_cpf",
+      "legacy_seconds": 20
+    },
+    {
+      "case": "case3012wp",
+      "reference": "matpower_two_steps",
+      "legacy_seconds": 20
+    },
+    {
+      "case": "case3120sp",
+      "reference": "matpower_two_steps",
+      "legacy_seconds": 20
+    },
+    {
+      "case": "case3375wp",
+      "reference": "polar_two_steps",
+      "legacy_seconds": 20,
+      "arc_steps": [
+        0.09,
+        0.07
+      ]
+    },
+    {
+      "case": "case6468rte",
+      "reference": "archived_cpf",
+      "legacy_seconds": 20
+    },
+    {
+      "case": "case6470rte",
+      "reference": "polar_two_steps",
+      "legacy_seconds": 20,
+      "arc_steps": [
+        0.09,
+        0.07
+      ]
+    },
+    {
+      "case": "case6495rte",
+      "reference": "polar_two_steps",
+      "legacy_seconds": 20,
+      "arc_steps": [
+        0.09,
+        0.07
+      ]
+    },
+    {
+      "case": "case6515rte",
+      "reference": "polar_two_steps",
+      "legacy_seconds": 20,
+      "arc_steps": [
+        0.09,
+        0.07
+      ]
+    },
+    {
+      "case": "case8387pegase",
+      "reference": "polar_two_steps",
+      "legacy_seconds": 20,
+      "arc_steps": [
+        0.35,
+        0.25
+      ]
+    },
+    {
+      "case": "case9241pegase",
+      "reference": "polar_two_steps",
+      "legacy_seconds": 20,
+      "arc_steps": [
+        0.35,
+        0.25
+      ]
+    },
+    {
+      "case": "case_ACTIVSg10k",
+      "reference": "polar_two_steps",
+      "legacy_seconds": 20,
+      "arc_steps": [
+        0.35,
+        0.25
+      ]
+    },
+    {
+      "case": "case13659pegase",
+      "reference": "archived_cpf",
+      "legacy_seconds": 15
+    },
+    {
+      "case": "pglib_opf_case24464_goc",
+      "reference": "polar_two_steps",
+      "legacy_seconds": 15,
+      "arc_steps": [
+        0.65,
+        0.45
+      ]
+    },
+    {
+      "case": "case_ACTIVSg25k",
+      "reference": "archived_cpf",
+      "legacy_seconds": 15
+    }
+  ],
+  "ablation": [
+    "case6468rte"
+  ],
+  "moving_polar": [
+    "case118",
+    "case300",
+    "case1354pegase",
+    "case6468rte",
+    "case13659pegase"
+  ],
+  "tracking_small": [
+    "case9",
+    "case14",
+    "case24_ieee_rts",
+    "case30",
+    "case39",
+    "case57",
+    "case118",
+    "case300",
+    "case_ACTIVSg500"
+  ],
+  "operating": [
+    "pglib_opf_case179_goc",
+    "pglib_opf_case500_goc",
+    "pglib_opf_case1354_pegase"
+  ],
+  "memory": [
+    "case_ACTIVSg70k"
+  ]
+}
