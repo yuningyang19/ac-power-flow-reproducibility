@@ -28,6 +28,7 @@ PANELS = {
     "large": list(LARGE),
     "dnt": list(LARGE),
     "small-tracking": CONFIG["tracking_small"],
+    "preset-large": CONFIG["preset_large"],
     "op-limits": CONFIG["operating"],
     "op-targets": [Path(case).name for case in TARGET_PLAN["pglib_sources"]],
     "memory": CONFIG["memory"],
@@ -167,7 +168,7 @@ class Run:
                          "--seconds", self.seconds or 75, "--variants", variant,
                          "--reference", reference, "--coefficient-threads", threads, env=env)
 
-    def moving_polar(self, case):
+    def moving_anchor(self, case):
         source, reference = self.nominal(case)
         budget = 25 if case in ("case118", "case300") else 75
         anchor_dir = self.output / "moving-polar" / "anchor"
@@ -176,6 +177,16 @@ class Run:
             self.python("mixed", source.parent, source.parent, anchor_dir, "--cases", case,
                         "--levels", 0, "--methods", "predictor_center", "--reference",
                         reference, "--directions", 22, "--seconds", self.seconds or budget)
+        return source, anchor
+
+    def preset_large(self, case):
+        source, anchor = self.moving_anchor(case)
+        self.python("lee_local", source, self.raw / f"{case}-predictor_center.csv",
+                    "predictor_center", "--anchor", anchor,
+                    "--seconds", self.seconds or 360, "--targets-only")
+
+    def moving_polar(self, case):
+        source, anchor = self.moving_anchor(case)
         for method in ("lee_exact_polar", "lee_exact_polar_moving", "predictor_center"):
             self.python("lee_local", source, self.raw / f"{case}-{method}.csv", method,
                         "--anchor", anchor, "--seconds", self.seconds or 360)
@@ -258,6 +269,8 @@ class Run:
                     self.large(case, POLAR + RECT + BOX + TRACK)
                 elif self.panel == "small-tracking":
                     self.large(case, ("predictor_center", "guillemot_lairez2024"))
+                elif self.panel == "preset-large":
+                    self.preset_large(case)
                 elif self.panel == "ablation":
                     self.ablation(case)
                 else:

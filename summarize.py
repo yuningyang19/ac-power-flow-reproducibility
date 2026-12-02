@@ -49,7 +49,7 @@ def summary(rows, panel):
                           states=";".join(sorted({r["state"] for r in subset})),
                           setup_s=max(float(r["setup_s"]) for r in subset),
                           max_online_s=max(float(r["online_s"]) for r in subset))
-            if panel == "moving-polar":
+            if panel in ("moving-polar", "preset-large"):
                 record.update(target_passes=sum(r["target_state"] == "verified" for r in subset),
                               target_batch_s=max(float(r["target_batch_s"]) for r in subset))
             if limits:

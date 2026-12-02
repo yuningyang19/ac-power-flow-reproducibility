@@ -18,7 +18,7 @@ def main():
         raise ValueError(f"Unexpected MATPOWER revision {revision}")
     config = json.loads((ROOT / "config/experiments.json").read_text())
     catalogue = [row["case"] for row in config["large"]]
-    for group in ("ablation", "moving_polar", "tracking_small", "memory"):
+    for group in ("ablation", "moving_polar", "tracking_small", "preset_large", "memory"):
         catalogue.extend(config[group])
     for case in sorted(set(catalogue)):
         library = matpower / "data" if not case.startswith("pglib_") else PGLIB

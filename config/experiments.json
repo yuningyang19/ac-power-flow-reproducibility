@@ -218,6 +218,10 @@
     "pglib_opf_case500_goc",
     "pglib_opf_case1354_pegase"
   ],
+  "preset_large": [
+    "case6468rte",
+    "case_ACTIVSg25k"
+  ],
   "memory": [
     "case_ACTIVSg70k"
   ]
