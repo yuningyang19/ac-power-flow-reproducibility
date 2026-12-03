@@ -23,7 +23,7 @@ The example builds a nominal 9-bus case from the original MATPOWER data, compute
 | --- | --- |
 | [01_ablation/run_this_experiment.py](experiments/01_ablation/run_this_experiment.py) | Table I, four formulation steps on the 6,468-bus grid |
 | [02_moving_polar/run_this_experiment.py](experiments/02_moving_polar/run_this_experiment.py) | Table II, fixed and moving polar comparisons, preset targets, and 32-interval refinement |
-| [03_large_panel/run_this_experiment.py](experiments/03_large_panel/run_this_experiment.py) | Table III, 27 grids, 81 loading directions, and 14 implementations |
+| [03_large_panel/run_this_experiment.py](experiments/03_large_panel/run_this_experiment.py) | Table III, 28 grids, 84 loading directions, and 14 implementations |
 | [04_operating_limits/run_this_experiment.py](experiments/04_operating_limits/run_this_experiment.py) | Table IV, margins under common voltage, reactive-power, and branch limits |
 | [05_operating_targets/run_this_experiment.py](experiments/05_operating_targets/run_this_experiment.py) | Table V, pass counts at fractions of the first operating limit |
 

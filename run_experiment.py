@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -26,7 +27,7 @@ PANELS = {
     "ablation": CONFIG["ablation"],
     "moving-polar": CONFIG["moving_polar"],
     "large": list(LARGE),
-    "dnt": list(LARGE),
+    "dnt": [case for case, entry in LARGE.items() if entry.get("include_in_dnt", True)],
     "small-tracking": CONFIG["tracking_small"],
     "preset-large": CONFIG["preset_large"],
     "op-limits": CONFIG["operating"],
@@ -95,11 +96,15 @@ class Run:
     def nominal(self, case):
         source = self.inputs / f"{case}_dir0.mat"
         reference = self.inputs / f"{case}.csv"
+        entry = LARGE.get(case, {})
+        if not source.is_file() and "prepared_input" in entry:
+            prepared = ROOT / "data/benchmark_inputs" / entry["prepared_input"]
+            shutil.copyfile(prepared, source)
         if reference.is_file() and source.is_file():
             rows = read_csv(reference)
             if len(rows) == 3 and all(row["state"] == "nose" for row in rows):
                 return source, reference
-        reference_kind = LARGE.get(case, {}).get("reference", "archived_cpf")
+        reference_kind = entry.get("reference", "archived_cpf")
         if case in CONFIG["memory"]:
             reference_kind = "matpower_two_steps"
         mode = {"archived_cpf": "archive", "matpower_two_steps": "matpower",
@@ -120,7 +125,7 @@ class Run:
             self.matlab_call("fold_from_anchors", self.matpower, source, folder, case, reference)
         if mode == "polar" or any(row["state"] != "nose" for row in read_csv(reference)):
             path = self.inputs / f"{case}-polar.csv"
-            steps = LARGE.get(case, {}).get("arc_steps", [0.09, 0.07])
+            steps = entry.get("arc_steps", [0.09, 0.07])
             self.python("polar_reference", path, source, "--directions", 0, 1, 2, "--arc-steps", *steps)
             buses = len(loadmat(source, variable_names=["bus"])["bus"])
             original = read_csv(reference) if reference.is_file() else []
